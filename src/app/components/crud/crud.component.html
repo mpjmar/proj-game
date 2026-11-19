@@ -1,25 +1,27 @@
 <form #gameForm="ngForm" (ngSubmit)="onSaveGame()">
-  <label for="titleId">Título</label>
-  <input
-    id="titleId"
-    type="text"
-    name="title"
-    [(ngModel)]="this.game.title"
-    require
-    minlength="3"
-    #title="ngModel"
-  />
+  <div class="form-field">
+    <label for="titleId">Título</label>
+    <input
+      id="titleId"
+      type="text"
+      name="title"
+      [(ngModel)]="this.game.title"
+      required
+      minlength="3"
+      #title="ngModel"
+    />
 
-  @if (title.invalid && (title.touched || title.dirty)) {
-    @if (title.errors?.["required"]) {
-      <p>Título obligatorio...</p>
+    @if (title.invalid && (title.touched || title.dirty)) {
+      @if (title.errors?.["required"]) {
+        <p class="error">Título obligatorio...</p>
+      }
+      @if (title.errors?.["minlength"]) {
+        <p class="error">Longitud mínima 3...</p>
+      }
     }
-    @if (title.errors?.["minlength"]) {
-      <p>Longitud mínima 3...</p>
-    }
-  }
+  </div>
 
-  <div>
+  <div class="form-field">
     <label for="genreId">Género: </label>
     <select
       id="genreId"
@@ -39,11 +41,34 @@
       <option value="Sports">Sports</option>
     </select>
 
-    @if (genre.invalid && (genre.dirty || genre.touched)) {}
-    <p>El género es obligatorio</p>
+    @if (genre.invalid && (genre.dirty || genre.touched)) {
+      <p class="error">El género es obligatorio</p>
+    }
   </div>
 
-  <div>
+  <div class="form-field">
+    <label for="platformId">Plataforma: </label>
+    <select
+      id="platformId"
+      name="platform"
+      [(ngModel)]="this.game.platform"
+      required
+      #platform="ngModel"
+    >
+      <option value="">Selecciona una plataforma</option>
+      <option value="PC">PC</option>
+      <option value="PlayStation">PlayStation</option>
+      <option value="Xbox">Xbox</option>
+      <option value="Switch">Switch</option>
+    </select>
+
+    @if (platform.invalid && (platform.dirty || platform.touched)) {
+      <p class="error">La plataforma es obligatoria</p>
+    }
+  </div>
+
+  <div class="form-field">
+    <label for="priceId">Precio:</label>
     <input
       id="priceId"
       type="number"
@@ -51,21 +76,21 @@
       min="0.01"
       max="100"
       [(ngModel)]="this.game.price"
-      require
+      required
       #price="ngModel"
     />
 
     @if (price.invalid && (price.touched || price.dirty)) {
       @if (price.errors?.["required"]) {
-        <p>El precio es obligatorio...</p>
+        <p class="error">El precio es obligatorio...</p>
       }
       @if (price.errors?.["min"] || price.errors?.["max"]) {
-        <p>Precio fuera del rango permitido [0.01-109]</p>
+        <p class="error">Precio fuera del rango permitido [0.01-100]</p>
       }
     }
   </div>
 
-  <div>
+  <div class="form-field">
     <label for="stockId">Stock: </label>
     @let invalidStock = stock.touched || stock.dirty;
     <input
@@ -83,18 +108,19 @@
 
     @if (invalidStock) {
       @if (stock.errors?.["required"]) {
-        <p>El stock es obligatorio...</p>
+        <p class="error">El stock es obligatorio...</p>
       }
       @if (stock.errors?.["min"] || stock.errors?.["max"]) {
-        <p>Stock fuera del rango permitido [0-999]</p>
+        <p class="error">Stock fuera del rango permitido [0-999]</p>
       }
     }
   </div>
 
-  <button [disabled]="gameForm.invalid">Guardar</button>
-
-  <p>Válido: {{ gameForm.valid }}</p>
-  <p>Modificado: {{ gameForm.dirty }}</p>
+  <div class="form-actions">
+    <button type="submit" [disabled]="gameForm.invalid">Guardar</button>
+    <p>Válido: {{ gameForm.valid }}</p>
+    <p>Modificado: {{ gameForm.dirty }}</p>
+  </div>
 </form>
 
-{{ this.game | json }}
+<pre class="game-preview">{{ this.game | json }}</pre>

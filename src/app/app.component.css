@@ -11,7 +11,7 @@
 
 section {
   width: min(1180px, 100%);
-  margin: 0 auto;
+  margin: 0 auto 30px;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
   gap: 22px;
@@ -37,6 +37,8 @@ h1 {
   text-align: center;
   color: #cbd5e1;
   margin: 0 0 30px;
+  font-size: clamp(2rem, 5vw, 3rem);
+  letter-spacing: -0.03em;
 }
 
 h2 {
@@ -62,7 +64,7 @@ p:last-child {
   margin: 0 auto 42px;
   padding: 22px;
   display: grid;
-  grid-template-columns: minmax(0, 1.5fr) repeat(2, minmax(150px, 0.7fr)) minmax(0, 1.5fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
   align-items: end;
   border: 1px solid rgba(103, 232, 249, 0.3);
@@ -74,7 +76,8 @@ p:last-child {
 
 .search,
 .title,
-.global {
+.global,
+.price {
   display: grid;
   grid-template-columns: 1fr auto;
   gap: 10px;
@@ -82,8 +85,11 @@ p:last-child {
 
 .search label,
 .title label,
-.global label {
+.global label,
+.price label {
   grid-column: 1 / -1;
+  display: block;
+  margin-bottom: 0;
   color: #cbd5e1;
   font-weight: 600;
 }
@@ -100,8 +106,10 @@ p:last-child {
 .title input,
 .global input,
 .selectGenre select,
-.selectPlatform select {
+.selectPlatform select,
+.price input {
   width: 100%;
+  min-width: 0;
   padding: 11px 13px;
   border: 1px solid #475569;
   border-radius: 8px;
@@ -115,7 +123,8 @@ p:last-child {
 .title input:focus,
 .global input:focus,
 .selectGenre select:focus,
-.selectPlatform select:focus {
+.selectPlatform select:focus,
+.price input:focus {
   border-color: #22d3ee;
   box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.2);
 }
@@ -127,7 +136,8 @@ p:last-child {
 
 .search button,
 .title button,
-.global button {
+.global button,
+.price button {
   padding: 11px 16px;
   border: 0;
   border-radius: 8px;
@@ -141,26 +151,137 @@ p:last-child {
 
 .search button:hover,
 .title button:hover,
-.global button {
+.global button:hover,
+.price button:hover {
   background: #22d3ee;
   transform: translateY(-2px);
 }
 
 .search button:active,
 .title button:active,
-.global button:active {
+.global button:active,
+.price button:active {
   transform: translateY(0);
+}
+
+.price-inputs {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 10px;
+}
+
+.pages-container {
+  width: min(1180px, 100%);
+  margin: 0 auto 48px;
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  border-radius: 16px;
+  background: rgba(15, 23, 42, 0.78);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+}
+
+.page-size {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #cbd5e1;
+  font-weight: 600;
+}
+
+.size-select,
+.page-controls button {
+  padding: 10px 12px;
+  border: 1px solid #475569;
+  border-radius: 8px;
+  background: #f8fafc;
+  color: #0f172a;
+  font-size: 0.95rem;
+  outline: none;
+}
+
+.size-select:focus {
+  border-color: #22d3ee;
+  box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.2);
+}
+
+.page-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #cbd5e1;
+}
+
+.page-controls button {
+  border: 0;
+  background: #06b6d4;
+  color: #082f49;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 180ms ease, transform 180ms ease;
+}
+
+.page-controls button:hover:not(:disabled) {
+  background: #22d3ee;
+  transform: translateY(-2px);
+}
+
+.page-controls button:disabled {
+  background: #334155;
+  color: #94a3b8;
+  cursor: not-allowed;
+}
+
+.empty {
+  grid-column: 1 / -1;
+  width: 100%;
+  padding: 32px;
+  text-align: center;
+  border: 1px dashed rgba(148, 163, 184, 0.35);
+  border-radius: 16px;
+  color: #cbd5e1;
+  background: rgba(15, 23, 42, 0.5);
 }
 
 @media (max-width: 860px) {
   .searchContainer {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  .pages-container {
+    align-items: flex-start;
+  }
 }
 
 @media (max-width: 520px) {
+  :host {
+    padding: 32px 16px;
+  }
+
   .searchContainer {
     grid-template-columns: 1fr;
     padding: 18px;
+  }
+
+  .price-inputs {
+    grid-template-columns: 1fr;
+  }
+
+  .pages-container,
+  .page-controls {
+    flex-direction: column;
+  }
+
+  .pages-container {
+    align-items: stretch;
+  }
+
+  .page-size,
+  .page-controls {
+    justify-content: space-between;
   }
 }
