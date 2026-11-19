@@ -51,9 +51,14 @@ form {
   box-shadow: 0 0 0 3px rgba(251, 113, 133, 0.12);
 }
 
+.valid-control {
+  border: 2px solid #34d399;
+  box-shadow: 0 0 0 3px rgba(251, 113, 133, 0.12);
+}
+
 .error {
   margin: 0;
-  color: #fda4af;
+  color: #f21b34;
   font-size: 0.88rem;
 }
 
@@ -63,6 +68,14 @@ form {
   align-items: center;
   gap: 16px;
   padding-top: 4px;
+}
+
+.form-actions p.error {
+  color: #f21b34;
+}
+
+.form-actions p.ok {
+  color: #34d399;
 }
 
 .form-actions button {

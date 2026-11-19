@@ -10,6 +10,10 @@ export class GameService {
   private http = inject(HttpClient);
   private apiUrl = 'http://localhost:3000/games';
 
+  getGames(): Observable<Game[]> {
+    return this.getAllGames();
+  }
+
   getAllGames(): Observable<Game[]> {
     return this.http.get<Game[]>(this.apiUrl);
   }
@@ -105,5 +109,13 @@ export class GameService {
       params,
       observe: 'response',
     });
+  }
+
+  createGame(game: Game): Observable<Game> {
+    return this.http.post<Game>(this.apiUrl, game);
+  }
+
+  updateGame(game: Game): Observable<Game> {
+    return this.http.put<Game>(`${this.apiUrl}/${game.id}`, game);
   }
 }
