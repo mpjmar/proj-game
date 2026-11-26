@@ -1,18 +1,12 @@
-<form #gameForm="ngForm" (ngSubmit)="saveGame(gameForm)">
+<form
+  [formGroup]="#gameFormGroup"
+  #form="ngForm"
+  (ngSubmit)="saveGame(gameForm)"
+  novalidate
+>
   <div class="form-field">
     <label for="titleId">Título</label>
-    <input
-      id="titleId"
-      type="text"
-      name="title"
-      [(ngModel)]="this.game.title"
-      required
-      minlength="3"
-      maxlength="40"
-      #title="ngModel"
-      [class.invalid-control]="title.invalid && (title.dirty || title.touched)"
-      [class.valid-control]="title.valid && title.dirty"
-    />
+    <input id="titleId" type="text" formControlName="title" />
 
     @if (title.invalid && (title.touched || title.dirty)) {
       @if (title.errors?.["required"]) {
@@ -59,7 +53,9 @@
       [(ngModel)]="this.game.platform"
       required
       #platform="ngModel"
-      [class.invalid-control]="platform.invalid && (platform.dirty || platform.touched)"
+      [class.invalid-control]="
+        platform.invalid && (platform.dirty || platform.touched)
+      "
       [class.valid-control]="platform.valid && platform.dirty"
     >
       <option value="">Selecciona una plataforma</option>
@@ -93,10 +89,10 @@
       @if (price.errors?.["required"]) {
         <p class="error">El precio es obligatorio...</p>
       }
-      @if (price.errors?.['min']) {
+      @if (price.errors?.["min"]) {
         <p class="error">El precio debe ser superior a 0</p>
       }
-      @if (price.errors?.['max']) {
+      @if (price.errors?.["max"]) {
         <p class="error">El precio no puede superar 100 €</p>
       }
     }
@@ -123,10 +119,10 @@
       @if (stock.errors?.["required"]) {
         <p class="error">El stock es obligatorio...</p>
       }
-      @if (stock.errors?.['min']) {
+      @if (stock.errors?.["min"]) {
         <p class="error">El stock no debe ser inferior a 0</p>
       }
-      @if (stock.errors?.['max']) {
+      @if (stock.errors?.["max"]) {
         <p class="error">El stock no puede superar 999</p>
       }
     }
@@ -148,17 +144,11 @@
       }
     </button>
 
-    <button
-      type="button"
-      (click)="cancelEdit(gameForm)"
-    >
-      Cancelar
-    </button>
+    <button type="button" (click)="cancelEdit(gameForm)">Cancelar</button>
 
     <p>Válido: {{ gameForm.valid }}</p>
     <p>Modificado: {{ gameForm.dirty }}</p>
   </div>
-
 </form>
 
 <section class="games-list">
@@ -167,8 +157,8 @@
   @for (g of games; track g.id) {
     <div class="game-row">
       <p>
-        {{ g.title }} · {{ g.genre }} · {{ g.platform }} ·
-        {{ g.price }} € · Stock {{ g.stock }}
+        {{ g.title }} · {{ g.genre }} · {{ g.platform }} · {{ g.price }} € ·
+        Stock {{ g.stock }}
       </p>
       <button type="button" (click)="editGame(g)">Editar</button>
     </div>
