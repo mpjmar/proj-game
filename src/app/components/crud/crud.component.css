@@ -46,13 +46,8 @@ form {
   box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.2);
 }
 
-.invalid-control {
+.invalid {
   border: 2px solid #fb7185;
-  box-shadow: 0 0 0 3px rgba(251, 113, 133, 0.12);
-}
-
-.valid-control {
-  border: 2px solid #34d399;
   box-shadow: 0 0 0 3px rgba(251, 113, 133, 0.12);
 }
 

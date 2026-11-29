@@ -39,13 +39,17 @@ export class CrudComponent {
     }),
     price: new FormControl(0, {
       nonNullable: true,
-      validators: [Validators.required, Validators.min(0.01)],
+      validators: [
+        Validators.required,
+        Validators.min(0.01),
+        Validators.max(100)],
     }),
     stock: new FormControl(0, {
       nonNullable: true,
       validators: [
         Validators.required,
         Validators.min(0),
+        Validators.max(999),
         Validators.pattern(/^\d+$/),
       ],
     }),
@@ -70,19 +74,41 @@ export class CrudComponent {
 
   editGame(game: Game): void {
     this.game = { ...game };
+    this.gameFormGroup.patchValue({
+      title: game.title,
+      genre: game.genre,
+      platform: game.platform,
+      price: game.price,
+      stock: game.stock,
+    });
   }
 
-  saveGame(gameForm: NgForm): void {
-    if (gameForm.invalid) {
+  saveGame(gameForm: FormGroupDirective): void {
+    this.gameFormGroup.markAllAsTouched();
+
+    if (this.gameFormGroup.invalid) {
       return;
     }
 
+    const values = this.gameFormGroup.getRawValue();
+    const payload: Game = {
+      ...values,
+      id: this.game.id,
+    };
+
     const request$ = this.game.id
-      ? this.gameService.updateGame(this.game)
-      : this.gameService.createGame(this.game);
+      ? this.gameService.updateGame(payload)
+      : this.gameService.createGame(payload);
 
     request$.subscribe(() => {
       this.loadGames();
+      this.game = {
+        title: '',
+        genre: '',
+        platform: '',
+        price: 0,
+        stock: 0,
+      };
       gameForm.resetForm({
         title: '',
         genre: '',
@@ -93,7 +119,14 @@ export class CrudComponent {
     });
   }
 
-  cancelEdit(gameForm: NgForm): void {
+  cancelEdit(gameForm: FormGroupDirective): void {
+    this.game = {
+      title: '',
+      genre: '',
+      platform: '',
+      price: 0,
+      stock: 0,
+    };
     gameForm.resetForm({
       title: '',
       genre: '',
