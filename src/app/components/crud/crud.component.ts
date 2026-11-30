@@ -42,7 +42,8 @@ export class CrudComponent {
       validators: [
         Validators.required,
         Validators.min(0.01),
-        Validators.max(100)],
+        Validators.max(100),
+      ],
     }),
     stock: new FormControl(0, {
       nonNullable: true,
@@ -90,9 +91,9 @@ export class CrudComponent {
       return;
     }
 
-    const values = this.gameFormGroup.getRawValue();
+    const newGame = this.gameFormGroup.getRawValue();
     const payload: Game = {
-      ...values,
+      ...newGame,
       id: this.game.id,
     };
 
@@ -102,24 +103,11 @@ export class CrudComponent {
 
     request$.subscribe(() => {
       this.loadGames();
-      this.game = {
-        title: '',
-        genre: '',
-        platform: '',
-        price: 0,
-        stock: 0,
-      };
-      gameForm.resetForm({
-        title: '',
-        genre: '',
-        platform: '',
-        price: 0,
-        stock: 0,
-      });
+      this.resetAll(gameForm);
     });
   }
 
-  cancelEdit(gameForm: FormGroupDirective): void {
+  resetAll(gameForm: FormGroupDirective): void {
     this.game = {
       title: '',
       genre: '',

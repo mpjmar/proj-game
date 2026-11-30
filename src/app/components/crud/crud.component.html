@@ -16,8 +16,10 @@
       "
     />
 
-    @if (gameFormGroup.controls.title.invalid &&
-     (gameFormGroup.controls.title.touched || form.submitted)) {
+    @if (
+      gameFormGroup.controls.title.invalid &&
+      (gameFormGroup.controls.title.touched || form.submitted)
+    ) {
       @if (gameFormGroup.controls.title.hasError("required")) {
         <p class="error">Título obligatorio...</p>
       }
@@ -34,7 +36,9 @@
       formControlName="genre"
       [class.invalid]="
         gameFormGroup.controls.genre.invalid &&
-        (gameFormGroup.controls.genre.touched || form.submitted)">
+        (gameFormGroup.controls.genre.touched || form.submitted)
+      "
+    >
       <option value="">Selecciona un género</option>
       <option value="Platform">Platform</option>
       <option value="Strategy">Strategy</option>
@@ -46,8 +50,10 @@
       <option value="Sports">Sports</option>
     </select>
 
-    @if (gameFormGroup.controls.genre.invalid &&
-      (gameFormGroup.controls.genre.touched || form.submitted)) {
+    @if (
+      gameFormGroup.controls.genre.invalid &&
+      (gameFormGroup.controls.genre.touched || form.submitted)
+    ) {
       <p class="error">Debes seleccionar un género</p>
     }
   </div>
@@ -59,7 +65,9 @@
       formControlName="platform"
       [class.invalid]="
         gameFormGroup.controls.platform.invalid &&
-        (gameFormGroup.controls.platform.touched || form.submitted)">
+        (gameFormGroup.controls.platform.touched || form.submitted)
+      "
+    >
       <option value="">Selecciona una plataforma</option>
       <option value="PC">PC</option>
       <option value="PlayStation">PlayStation</option>
@@ -67,8 +75,10 @@
       <option value="Switch">Switch</option>
     </select>
 
-    @if (gameFormGroup.controls.platform.invalid &&
-      (gameFormGroup.controls.platform.touched || form.submitted)) {
+    @if (
+      gameFormGroup.controls.platform.invalid &&
+      (gameFormGroup.controls.platform.touched || form.submitted)
+    ) {
       <p class="error">Debes seleccionar una plataforma</p>
     }
   </div>
@@ -80,10 +90,14 @@
       formControlName="price"
       [class.invalid]="
         gameFormGroup.controls.price.invalid &&
-        (gameFormGroup.controls.price.touched || form.submitted)"/>
+        (gameFormGroup.controls.price.touched || form.submitted)
+      "
+    />
 
-    @if (gameFormGroup.controls.price.invalid &&
-      (gameFormGroup.controls.price.touched || form.submitted)) {
+    @if (
+      gameFormGroup.controls.price.invalid &&
+      (gameFormGroup.controls.price.touched || form.submitted)
+    ) {
       @if (gameFormGroup.controls.price.hasError("required")) {
         <p class="error">El precio es obligatorio...</p>
       }
@@ -104,10 +118,14 @@
       formControlName="stock"
       [class.invalid]="
         gameFormGroup.controls.stock.invalid &&
-        (gameFormGroup.controls.stock.touched || form.submitted)"/>
+        (gameFormGroup.controls.stock.touched || form.submitted)
+      "
+    />
 
-    @if (gameFormGroup.controls.stock.invalid &&
-      (gameFormGroup.controls.stock.touched || form.submitted)) {
+    @if (
+      gameFormGroup.controls.stock.invalid &&
+      (gameFormGroup.controls.stock.touched || form.submitted)
+    ) {
       @if (gameFormGroup.controls.stock.errors?.["required"]) {
         <p class="error">El stock es obligatorio...</p>
       }
@@ -116,6 +134,9 @@
       }
       @if (gameFormGroup.controls.stock.errors?.["max"]) {
         <p class="error">El stock no puede superar 999</p>
+      }
+      @if (gameFormGroup.controls.stock.errors?.["pattern"]) {
+        <p class="error">El stock debe ser un número entero</p>
       }
     }
   </div>
@@ -136,7 +157,7 @@
       }
     </button>
 
-    <button type="button" (click)="cancelEdit(form)">Cancelar</button>
+    <button type="button" (click)="resetAll(form)">Cancelar</button>
 
     <p>Válido: {{ gameFormGroup.valid }}</p>
     <p>Modificado: {{ gameFormGroup.dirty }}</p>

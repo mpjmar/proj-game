@@ -133,12 +133,12 @@
       "stock": 5
     },
     {
-      "id": 19,
       "title": "Dungeon Quest",
       "genre": "RPG",
       "platform": "PC",
       "price": 24.99,
-      "stock": 15
+      "stock": 1,
+      "id": 19
     }
   ]
 }
