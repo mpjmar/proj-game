@@ -87,6 +87,7 @@
     <label for="price">Precio:</label>
     <input
       id="price"
+      type="number"
       formControlName="price"
       [class.invalid]="
         gameFormGroup.controls.price.invalid &&
@@ -147,6 +148,9 @@
     }
     @if (gameFormGroup.valid && gameFormGroup.dirty) {
       <p class="ok">Formulario preparado para guardar</p>
+    }
+    @if (errorMessage) {
+      <p class="error" role="alert">{{ errorMessage }}</p>
     }
 
     <button type="submit">

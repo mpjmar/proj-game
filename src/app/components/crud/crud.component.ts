@@ -8,6 +8,7 @@ import {
 } from '@angular/forms';
 import { GameService } from '../../services/game.service';
 import { Game } from '../../models/game';
+import { HttpErrorResponse } from '@angular/common/http';
 
 @Component({
   selector: 'app-crud',
@@ -19,6 +20,7 @@ export class CrudComponent {
   private gameService = inject(GameService);
 
   games: Game[] = [];
+  errorMessage = '';
 
   gameFormGroup = new FormGroup({
     title: new FormControl('', {
@@ -101,9 +103,16 @@ export class CrudComponent {
       ? this.gameService.updateGame(payload)
       : this.gameService.createGame(payload);
 
-    request$.subscribe(() => {
-      this.loadGames();
-      this.resetAll(gameForm);
+    request$.subscribe({
+      next: () => {
+        this.loadGames();
+        this.resetAll(gameForm);
+      },
+      error: (error: HttpErrorResponse) => {
+        console.error('Error al guardar el videojuego:', error);
+        this.errorMessage =
+          'No se pudo guardar el videojuego. Comprueba la conexión e inténtalo de nuevo.';
+      },
     });
   }
 
