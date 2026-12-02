@@ -67,13 +67,6 @@ export class GameService {
     );
   }
 
-  /* getGamesPage(page: number, limit: number): Observable<HttpResponse<Game[]>> {
-    const url = `${this.apiUrl}?_page${page}&_limit${limit}`;
-    return this.http.get<Game[]>(url, {
-      observe: 'response',
-    });
-  } */
-
   getGamesPage(
     page: number,
     limit: number,

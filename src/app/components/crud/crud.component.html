@@ -1,39 +1,43 @@
-<form #gameForm="ngForm" (ngSubmit)="saveGame(gameForm)">
+<form
+  [formGroup]="gameFormGroup"
+  #form="ngForm"
+  (ngSubmit)="saveGame(form)"
+  novalidate
+>
   <div class="form-field">
-    <label for="titleId">Título</label>
+    <label for="title">Título</label>
     <input
-      id="titleId"
+      id="title"
       type="text"
-      name="title"
-      [(ngModel)]="this.game.title"
-      required
-      minlength="3"
-      maxlength="40"
-      #title="ngModel"
-      [class.invalid-control]="title.invalid && (title.dirty || title.touched)"
-      [class.valid-control]="title.valid && title.dirty"
+      formControlName="title"
+      [class.invalid]="
+        gameFormGroup.controls.title.invalid &&
+        (gameFormGroup.controls.title.touched || form.submitted)
+      "
     />
 
-    @if (title.invalid && (title.touched || title.dirty)) {
-      @if (title.errors?.["required"]) {
-        <p class="error">Título obligatorio...</p>
+    @if (
+      gameFormGroup.controls.title.invalid &&
+      (gameFormGroup.controls.title.touched || form.submitted)
+    ) {
+      @if (gameFormGroup.controls.title.hasError("required")) {
+        <p class="error">El título es obligatorio</p>
       }
-      @if (title.errors?.["minlength"]) {
+      @if (gameFormGroup.controls.title.hasError("minlength")) {
         <p class="error">El título debe tener al menos 3 caracteres</p>
       }
     }
   </div>
 
   <div class="form-field">
-    <label for="genreId">Género: </label>
+    <label for="genre">Género: </label>
     <select
-      id="genreId"
-      [(ngModel)]="this.game.genre"
-      name="genre"
-      required
-      #genre="ngModel"
-      [class.invalid-control]="genre.invalid && (genre.dirty || genre.touched)"
-      [class.valid-control]="genre.valid && genre.dirty"
+      id="genre"
+      formControlName="genre"
+      [class.invalid]="
+        gameFormGroup.controls.genre.invalid &&
+        (gameFormGroup.controls.genre.touched || form.submitted)
+      "
     >
       <option value="">Selecciona un género</option>
       <option value="Platform">Platform</option>
@@ -46,21 +50,23 @@
       <option value="Sports">Sports</option>
     </select>
 
-    @if (genre.invalid && (genre.dirty || genre.touched)) {
+    @if (
+      gameFormGroup.controls.genre.invalid &&
+      (gameFormGroup.controls.genre.touched || form.submitted)
+    ) {
       <p class="error">Debes seleccionar un género</p>
     }
   </div>
 
   <div class="form-field">
-    <label for="platformId">Plataforma: </label>
+    <label for="platform">Plataforma: </label>
     <select
-      id="platformId"
-      name="platform"
-      [(ngModel)]="this.game.platform"
-      required
-      #platform="ngModel"
-      [class.invalid-control]="platform.invalid && (platform.dirty || platform.touched)"
-      [class.valid-control]="platform.valid && platform.dirty"
+      id="platform"
+      formControlName="platform"
+      [class.invalid]="
+        gameFormGroup.controls.platform.invalid &&
+        (gameFormGroup.controls.platform.touched || form.submitted)
+      "
     >
       <option value="">Selecciona una plataforma</option>
       <option value="PC">PC</option>
@@ -69,78 +75,88 @@
       <option value="Switch">Switch</option>
     </select>
 
-    @if (platform.invalid && (platform.dirty || platform.touched)) {
+    @if (
+      gameFormGroup.controls.platform.invalid &&
+      (gameFormGroup.controls.platform.touched || form.submitted)
+    ) {
       <p class="error">Debes seleccionar una plataforma</p>
     }
   </div>
 
   <div class="form-field">
-    <label for="priceId">Precio:</label>
+    <label for="price">Precio:</label>
     <input
-      id="priceId"
+      id="price"
       type="number"
-      name="price"
-      min="0.01"
-      max="100"
-      [(ngModel)]="this.game.price"
-      required
-      #price="ngModel"
-      [class.invalid-control]="price.invalid && (price.dirty || price.touched)"
-      [class.valid-control]="price.valid && price.dirty"
+      formControlName="price"
+      [class.invalid]="
+        gameFormGroup.controls.price.invalid &&
+        (gameFormGroup.controls.price.touched || form.submitted)
+      "
     />
 
-    @if (price.invalid && (price.touched || price.dirty)) {
-      @if (price.errors?.["required"]) {
+    @if (
+      gameFormGroup.controls.price.invalid &&
+      (gameFormGroup.controls.price.touched || form.submitted)
+    ) {
+      @if (gameFormGroup.controls.price.hasError("required")) {
         <p class="error">El precio es obligatorio...</p>
       }
-      @if (price.errors?.['min']) {
+      @if (gameFormGroup.controls.price.hasError("min")) {
         <p class="error">El precio debe ser superior a 0</p>
       }
-      @if (price.errors?.['max']) {
+      @if (gameFormGroup.controls.price.hasError("max")) {
         <p class="error">El precio no puede superar 100 €</p>
       }
     }
   </div>
 
   <div class="form-field">
-    <label for="stockId">Stock: </label>
-    @let invalidStock = stock.touched || stock.dirty;
+    <label for="stock">Stock: </label>
     <input
-      [class.invalid-control]="stock.invalid && invalidStock"
-      id="stockId"
+      id="stock"
       type="number"
-      name="stock"
-      min="0"
-      max="999"
-      [(ngModel)]="this.game.stock"
-      required
-      #stock="ngModel"
-      [class.invalid-control]="stock.invalid && (stock.dirty || stock.touched)"
-      [class.valid-control]="stock.valid && stock.dirty"
+      formControlName="stock"
+      [class.invalid]="
+        gameFormGroup.controls.stock.invalid &&
+        (gameFormGroup.controls.stock.touched || form.submitted)
+      "
     />
 
-    @if (stock.invalid && (stock.dirty || stock.touched)) {
-      @if (stock.errors?.["required"]) {
+    @if (
+      gameFormGroup.controls.stock.invalid &&
+      (gameFormGroup.controls.stock.touched || form.submitted)
+    ) {
+      @if (gameFormGroup.controls.stock.errors?.["required"]) {
         <p class="error">El stock es obligatorio...</p>
       }
-      @if (stock.errors?.['min']) {
+      @if (gameFormGroup.controls.stock.errors?.["min"]) {
         <p class="error">El stock no debe ser inferior a 0</p>
       }
-      @if (stock.errors?.['max']) {
+      @if (gameFormGroup.controls.stock.errors?.["max"]) {
         <p class="error">El stock no puede superar 999</p>
+      }
+      @if (gameFormGroup.controls.stock.errors?.["pattern"]) {
+        <p class="error">El stock debe ser un número entero</p>
       }
     }
   </div>
 
   <div class="form-actions">
-    @if (gameForm.invalid && gameForm.dirty) {
+    @if (gameFormGroup.invalid && gameFormGroup.dirty) {
       <p class="error">Existen campos pendientes de corregir</p>
     }
-    @if (gameForm.valid && gameForm.dirty) {
+    @if (gameFormGroup.valid && gameFormGroup.dirty) {
       <p class="ok">Formulario preparado para guardar</p>
     }
+    @if (successMessage) {
+      <output class="ok">{{ successMessage }}</output>
+    }
+    @if (errorMessage) {
+      <output class="error" role="alert">{{ errorMessage }}</output>
+    }
 
-    <button type="submit" [disabled]="gameForm.invalid">
+    <button type="submit">
       @if (game.id) {
         Actualizar
       } @else {
@@ -148,17 +164,11 @@
       }
     </button>
 
-    <button
-      type="button"
-      (click)="cancelEdit(gameForm)"
-    >
-      Cancelar
-    </button>
+    <button type="button" (click)="resetAll(form)">Cancelar</button>
 
-    <p>Válido: {{ gameForm.valid }}</p>
-    <p>Modificado: {{ gameForm.dirty }}</p>
+    <p>Válido: {{ gameFormGroup.valid }}</p>
+    <p>Modificado: {{ gameFormGroup.dirty }}</p>
   </div>
-
 </form>
 
 <section class="games-list">
@@ -167,8 +177,8 @@
   @for (g of games; track g.id) {
     <div class="game-row">
       <p>
-        {{ g.title }} · {{ g.genre }} · {{ g.platform }} ·
-        {{ g.price }} € · Stock {{ g.stock }}
+        {{ g.title }} · {{ g.genre }} · {{ g.platform }} · {{ g.price }} € ·
+        Stock {{ g.stock }}
       </p>
       <button type="button" (click)="editGame(g)">Editar</button>
     </div>
