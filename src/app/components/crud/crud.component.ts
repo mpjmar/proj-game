@@ -87,6 +87,7 @@ export class CrudComponent {
   }
 
   saveGame(gameForm: FormGroupDirective): void {
+    this.errorMessage = '';
     this.gameFormGroup.markAllAsTouched();
 
     if (this.gameFormGroup.invalid) {
