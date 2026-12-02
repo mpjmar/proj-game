@@ -20,6 +20,7 @@ export class CrudComponent {
   private gameService = inject(GameService);
 
   games: Game[] = [];
+  successMessage = '';
   errorMessage = '';
 
   gameFormGroup = new FormGroup({
@@ -69,6 +70,7 @@ export class CrudComponent {
   ngOnInit(): void {
     this.loadGames();
   }
+
   loadGames(): void {
     this.gameService.getGames().subscribe((games) => {
       this.games = games;
@@ -87,6 +89,7 @@ export class CrudComponent {
   }
 
   saveGame(gameForm: FormGroupDirective): void {
+    this.successMessage = '';
     this.errorMessage = '';
     this.gameFormGroup.markAllAsTouched();
 
@@ -106,6 +109,9 @@ export class CrudComponent {
 
     request$.subscribe({
       next: () => {
+        this.successMessage = this.game.id
+          ? 'Videojuego actualizado correctamente'
+          : 'Videojuego creado correctamente';
         this.loadGames();
         this.resetAll(gameForm);
       },

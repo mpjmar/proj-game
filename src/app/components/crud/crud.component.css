@@ -51,6 +51,12 @@ form {
   box-shadow: 0 0 0 3px rgba(251, 113, 133, 0.12);
 }
 
+.ok {
+  margin: 0;
+  color: #34d399;
+  font-size: 0.88rem;
+}
+
 .error {
   margin: 0;
   color: #f21b34;

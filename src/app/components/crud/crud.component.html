@@ -21,7 +21,7 @@
       (gameFormGroup.controls.title.touched || form.submitted)
     ) {
       @if (gameFormGroup.controls.title.hasError("required")) {
-        <p class="error">Título obligatorio...</p>
+        <p class="error">El título es obligatorio</p>
       }
       @if (gameFormGroup.controls.title.hasError("minlength")) {
         <p class="error">El título debe tener al menos 3 caracteres</p>
@@ -149,8 +149,11 @@
     @if (gameFormGroup.valid && gameFormGroup.dirty) {
       <p class="ok">Formulario preparado para guardar</p>
     }
+    @if (successMessage) {
+      <output class="ok">{{ successMessage }}</output>
+    }
     @if (errorMessage) {
-      <p class="error" role="alert">{{ errorMessage }}</p>
+      <output class="error" role="alert">{{ errorMessage }}</output>
     }
 
     <button type="submit">
